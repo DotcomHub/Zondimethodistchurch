@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About & Connect — The Methodist Church of SA — Zondi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/index.html" class="nav-mark">
+    <img src="logo.png" alt="The Methodist Church of SA — Zondi logo">
+    <span class="mark-text"><span>The Methodist Church of SA</span><span class="small">Zondi</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="/index.html">Home</a>
+    <a href="/about.html" class="active">About &amp; Connect</a>
+    <a href="/index.html#events">Events</a>
+    <a href="/visit.html" class="nav-cta">Plan Your Visit</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <svg class="hero-cross" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="42" y="0" width="16" height="140" rx="4" fill="#ffffff"/>
+    <rect x="10" y="34" width="80" height="16" rx="4" fill="#ffffff"/>
+  </svg>
+  <div class="eyebrow">About Us</div>
+  <h1 id="welcome-heading">It doesn't matter how long it's been.</h1>
+  <p id="hero-lede-alt">Get to know who we are, and find everything you need to visit or reach us this week.</p>
+</section>
+
+<section class="welcome" id="welcome">
+  <div class="welcome-text">
+    <div class="welcome-eyebrow eyebrow" id="welcome-eyebrow">A Note From Us</div>
+    <h2 id="welcome-heading-2">It doesn't matter how long it's been.</h2>
+    <div class="welcome-copy" style="margin-top:22px;">
+      <p id="welcome-p1"></p>
+      <p id="welcome-p2"></p>
+    </div>
+  </div>
+  <div class="service-times">
+    <div class="eyebrow" style="display:flex; align-items:center; gap:8px;">
+      <svg width="10" height="14" viewBox="0 0 10 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="0" width="2" height="14" fill="#C9A24B"/><rect x="0" y="3.5" width="10" height="2" fill="#C9A24B"/></svg>
+      Join Us
+    </div>
+    <div id="service-times-list"></div>
+  </div>
+</section>
+
+<section class="connect" id="connect">
+  <div class="connect-head">
+    <div class="eyebrow">Connect With Us</div>
+    <h2>Everything you need to visit or reach out.</h2>
+  </div>
+  <div class="connect-grid">
+    <div class="connect-card">
+      <h4>Location</h4>
+      <p id="connect-address"></p>
+    </div>
+    <div class="connect-card">
+      <h4>Get In Touch</h4>
+      <a href="#" id="connect-email"></a>
+      <a href="#" id="connect-phone"></a>
+      <a href="#" id="connect-social"></a>
+    </div>
+    <div class="connect-card">
+      <h4>Service Times</h4>
+      <div id="connect-service-times"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/index.html" class="footer-brand">
+      <img src="logo.png" alt="Church logo">
+      The Methodist Church of SA — Zondi
+    </a>
+    <div class="footer-links">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About &amp; Connect</a>
+      <a href="/index.html#events">Events</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span id="footer-copyright">&copy; 2026 The Methodist Church of SA — Zondi</span>
+    <span>Built with love, for anyone finding their way home.</span>
+  </div>
+</footer>
+
+<script>
+  fetch('site-content.json')
+    .then(r => r.json())
+    .then(c => {
+      const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+      set('welcome-heading', c.welcome.heading);
+      set('welcome-heading-2', c.welcome.heading);
+      set('hero-lede-alt', c.welcome.paragraph_1);
+      set('welcome-eyebrow', c.welcome.eyebrow);
+      set('welcome-p1', c.welcome.paragraph_1);
+      set('welcome-p2', c.welcome.paragraph_2);
+
+      const renderTimes = (elId) => {
+        const el = document.getElementById(elId);
+        if (el) {
+          el.innerHTML = c.service_times.map(s =>
+            `<div class="service-row"><span class="day">${s.day}</span><span class="time">${s.time}</span></div>`
+          ).join('');
+        }
+      };
+      renderTimes('service-times-list');
+      renderTimes('connect-service-times');
+
+      set('connect-address', `${c.footer.address_line}<br>${c.footer.tagline}`);
+
+      const email = document.getElementById('connect-email');
+      if (email) { email.textContent = c.footer.email; email.href = `mailto:${c.footer.email}`; }
+      const phone = document.getElementById('connect-phone');
+      if (phone) { phone.textContent = c.footer.phone; phone.href = `tel:${c.footer.phone_link}`; }
+      const social = document.getElementById('connect-social');
+      if (social) { social.textContent = c.footer.social_handle; }
+
+      set('footer-copyright', c.footer.copyright);
+    })
+    .catch(err => console.error('Could not load site content:', err));
+</script>
+</body>
+</html>

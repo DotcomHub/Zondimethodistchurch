@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Visit — The Methodist Church of SA — Zondi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<nav>
+  <a href="/index.html" class="nav-mark">
+    <img src="logo.png" alt="The Methodist Church of SA — Zondi logo">
+    <span class="mark-text"><span>The Methodist Church of SA</span><span class="small">Zondi</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About &amp; Connect</a>
+    <a href="/index.html#events">Events</a>
+    <a href="/visit.html" class="nav-cta active">Plan Your Visit</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <svg class="hero-cross" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="42" y="0" width="16" height="140" rx="4" fill="#ffffff"/>
+    <rect x="10" y="34" width="80" height="16" rx="4" fill="#ffffff"/>
+  </svg>
+  <div class="eyebrow">Plan Your Visit</div>
+  <h1>Tell us you're coming — we'll save you a seat.</h1>
+  <p>Leave your details below and someone from our welcome team will follow up personally. There's no pressure, just a warm hello waiting.</p>
+</section>
+
+<section class="visit-form-section">
+  <form
+    name="plan-your-visit"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    action="/visit-thanks.html"
+    class="visit-form"
+  >
+    <input type="hidden" name="form-name" value="plan-your-visit" />
+    <p class="hidden-field">
+      <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+    </p>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" name="full-name" required />
+      </div>
+    </div>
+
+    <div class="field-row two-col">
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" />
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="service">Which service will you join?</label>
+        <select id="service" name="service">
+          <option value="Sunday 9:00 AM">Sunday Worship — 9:00 AM</option>
+          <option value="Sunday 11:00 AM">Sunday Worship — 11:00 AM</option>
+          <option value="Wednesday Prayer">Wednesday Prayer — 7:00 PM</option>
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="message">Anything you'd like us to know? (optional)</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/index.html" class="footer-brand">
+      <img src="logo.png" alt="Church logo">
+      The Methodist Church of SA — Zondi
+    </a>
+    <div class="footer-links">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About &amp; Connect</a>
+      <a href="/index.html#events">Events</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span id="footer-copyright">&copy; 2026 The Methodist Church of SA — Zondi</span>
+    <span>Built with love, for anyone finding their way home.</span>
+  </div>
+</footer>
+
+<script>
+  fetch('site-content.json')
+    .then(r => r.json())
+    .then(c => {
+      const el = document.getElementById('footer-copyright');
+      if (el) el.innerHTML = c.footer.copyright;
+    })
+    .catch(err => console.error('Could not load site content:', err));
+</script>
+</body>
+</html>

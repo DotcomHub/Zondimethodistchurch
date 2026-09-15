@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Methodist Church of SA — Zondi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/index.html" class="nav-mark">
+    <img src="logo.png" alt="The Methodist Church of SA — Zondi logo">
+    <span class="mark-text"><span>The Methodist Church of SA</span><span class="small">Zondi</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="/index.html" class="active">Home</a>
+    <a href="/about.html">About &amp; Connect</a>
+    <a href="/index.html#events">Events</a>
+    <a href="/visit.html" class="nav-cta">Plan Your Visit</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <svg class="hero-cross" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="42" y="0" width="16" height="140" rx="4" fill="#ffffff"/>
+    <rect x="10" y="34" width="80" height="16" rx="4" fill="#ffffff"/>
+  </svg>
+  <div class="hero-eyebrow eyebrow" id="hero-eyebrow">The Methodist Church of SA — Zondi</div>
+  <h1 id="hero-headline">Wherever you've<br>been, there's a seat <em>here</em> for you.</h1>
+  <p class="lede" id="hero-lede">The doors are open, the lights are on, and the people who've missed you are waiting. Come home this Sunday — no explanation needed, just you.</p>
+  <div class="hero-actions">
+    <a href="#events" class="btn btn-primary">See What's Happening</a>
+    <a href="/visit.html" class="btn btn-ghost">Plan Your Visit</a>
+  </div>
+  <div class="hero-window">
+    <div class="glow"></div>
+    <div class="caption" id="hero-window-caption">"Come to me, all who are weary."</div>
+  </div>
+  <div class="hero-bottom-space"></div>
+</section>
+
+<section class="events" id="events">
+  <div class="events-head">
+    <div>
+      <div class="eyebrow" id="events-eyebrow">Upcoming</div>
+      <h2 id="events-heading">A few reasons to come back this month.</h2>
+    </div>
+    <p id="events-sub">Every gathering is a small door back in. Pick the one that feels right and we'll see you there.</p>
+  </div>
+  <div class="event-grid" id="event-grid"></div>
+  <div class="events-footer">
+    <a href="#">View the full calendar &rarr;</a>
+  </div>
+</section>
+
+<section class="invite">
+  <div class="invite-inner">
+    <div class="eyebrow" id="invite-eyebrow">This Sunday</div>
+    <h2 id="invite-heading">You've been missed more than you know.</h2>
+    <p class="sub" id="invite-sub">No reason needed, no questions asked. Just come. We'll leave the light on.</p>
+    <a href="/visit.html" class="btn btn-primary">Plan Your Visit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="/index.html" class="footer-brand">
+      <img src=" logo.png" alt="Church logo">
+      The Methodist Church of SA — Zondi
+    </a>
+    <div class="footer-links">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About &amp; Connect</a>
+      <a href="/index.html#events">Events</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span id="footer-copyright">&copy; 2026 The Methodist Church of SA — Zondi</span>
+    <span>Built with love, for anyone finding their way home.</span>
+  </div>
+</footer>
+
+<script>
+  fetch('site-content.json')
+    .then(r => r.json())
+    .then(c => {
+      const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+      set('hero-eyebrow', c.hero.eyebrow);
+      set('hero-headline', `${c.hero.headline_before} <em>${c.hero.headline_highlight}</em> ${c.hero.headline_after}`);
+      set('hero-lede', c.hero.lede);
+      set('hero-window-caption', c.hero.window_caption);
+
+      set('events-eyebrow', c.events_intro.eyebrow);
+      set('events-heading', c.events_intro.heading);
+      set('events-sub', c.events_intro.sub);
+
+      const grid = document.getElementById('event-grid');
+      if (grid) {
+        grid.innerHTML = c.events.map(e => `
+          <div class="event-card">
+            <div class="event-top">
+              <div class="date"><span class="num">${e.date_num}</span><span class="mon">${e.date_month}</span></div>
+            </div>
+            <div class="event-body">
+              <h3>${e.title}</h3>
+              <p>${e.description}</p>
+              <div class="event-meta">${e.meta}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      set('invite-eyebrow', c.invite.eyebrow);
+      set('invite-heading', c.invite.heading);
+      set('invite-sub', c.invite.sub);
+
+      set('footer-copyright', c.footer.copyright);
+    })
+    .catch(err => console.error('Could not load site content:', err));
+</script>
+</body>
+</html>

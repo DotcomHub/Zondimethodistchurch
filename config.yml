@@ -1,0 +1,79 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "site"
+    label: "Church Website"
+    files:
+      - name: "content"
+        label: "Homepage Content"
+        file: "/site-content.json"
+        fields:
+          - label: "Hero Section (top of page)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small label above headline", name: "eyebrow", widget: "string" }
+              - { label: "Headline — first part", name: "headline_before", widget: "string" }
+              - { label: "Headline — highlighted word", name: "headline_highlight", widget: "string" }
+              - { label: "Headline — last part", name: "headline_after", widget: "string" }
+              - { label: "Subtext under headline", name: "lede", widget: "text" }
+              - { label: "Caption inside the window graphic", name: "window_caption", widget: "string" }
+
+          - label: "Welcome Section"
+            name: "welcome"
+            widget: "object"
+            fields:
+              - { label: "Small label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "First paragraph", name: "paragraph_1", widget: "text" }
+              - { label: "Second paragraph", name: "paragraph_2", widget: "text" }
+
+          - label: "Service Times"
+            name: "service_times"
+            widget: "list"
+            fields:
+              - { label: "Day / Label", name: "day", widget: "string" }
+              - { label: "Time / Detail", name: "time", widget: "string" }
+
+          - label: "Events Section Intro"
+            name: "events_intro"
+            widget: "object"
+            fields:
+              - { label: "Small label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "sub", widget: "text" }
+
+          - label: "Upcoming Events"
+            name: "events"
+            widget: "list"
+            fields:
+              - { label: "Day number (e.g. 14)", name: "date_num", widget: "string" }
+              - { label: "Month (e.g. Sept)", name: "date_month", widget: "string" }
+              - { label: "Event title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Time & location", name: "meta", widget: "string" }
+
+          - label: "Invitation Section (dark closing section)"
+            name: "invite"
+            widget: "object"
+            fields:
+              - { label: "Small label", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtext", name: "sub", widget: "text" }
+
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Address line", name: "address_line", widget: "string" }
+              - { label: "Tagline", name: "tagline", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Phone (displayed)", name: "phone", widget: "string" }
+              - { label: "Phone (for tel: link, e.g. +15555550123)", name: "phone_link", widget: "string" }
+              - { label: "Social handle", name: "social_handle", widget: "string" }
+              - { label: "Copyright line", name: "copyright", widget: "string" }

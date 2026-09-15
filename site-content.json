@@ -1,0 +1,56 @@
+{"hero": {
+    "eyebrow": "The Methodist Church of SA — Zondi",
+    "headline_before": "A Christ-Headed Africa for the healing of Nations",
+    "headline_highlight": "here",
+    "headline_after": "for you.",
+    "lede": "The doors are open, the lights are on, and the people who've missed you are waiting. Come home this Sunday — no explanation needed, just you.",
+    "window_caption": "\"Come to me, all who are weary.\""
+  },
+  "welcome": {
+    "eyebrow": "A Note From Us",
+    "heading": "It doesn't matter how long it's been.",
+    "paragraph_1": "Maybe it's been a season. Maybe it's been years. Zondi has always been a place to return to — not because you have it all figured out, but because none of us do.",
+    "paragraph_2": "Come as you are, sit in the back if you'd like, and let yourself be welcomed. We saved you a seat."
+  },
+  "service_times": [
+    { "day": "Sunday Worship", "time": "9:00 & 13:00 PM" },
+    { "day": "Thursday Women's Manyano",  "time": "11 AM"},
+    { "day": "Saturday Women's Manyano",  "time": "11 AM"},
+    { "day": "Sunday Women's Manyano",  "time": "8 AM"},
+    { "day": "Sunday Young Men's Guild",  "time":"8 AM"},
+    { "day": "Sunday Women's Manyano",  "time": "8 AM"},
+    { "day":  "Monday Wesley Guid",  "time": "6 AM"},
+    { "day": "Sunday Service", "Address": "Shomayeli St Zondi Johannesburg, 1868 South Africa",  "time":  "9:00 & 13:00 PM" }
+  ],
+ 
+  "events_intro": {
+    "eyebrow": "Upcoming",
+    "heading": "A few reasons to come back this month.",
+    "sub": "Every gathering is a small door back in. Pick the one that feels right and we'll see you there."
+  },
+  "events": [
+    {
+      
+      "title": " Sunday Service",
+      "description": "A service made for anyone who hasn't been in a while. Familiar faces, familiar songs, no pressure.",
+      "meta": "10:00 AM · Main Sanctuary"
+    }
+  
+    
+      
+  ],
+  "invite": {
+    "eyebrow": "This Sunday",
+    "heading": "You've been missed more than you know.",
+    "sub": "No reason needed, no questions asked. Just come. We'll leave the light on."
+  },
+  "footer": {
+    "address_line": "Shomayeli St, Zondi, Soweto, 1868, Johannesburg, South Africa",
+    "tagline": "A home for anyone finding their way back.",
+    "email": "hello@methodistzondi.org",
+    "phone": "",
+    "phone_link": "",
+    "social_handle": "zondimethodistchurch@gmail.com",
+    "copyright": "© 2026 The Methodist Church of SA — Zondi"
+  }
+}
